@@ -1096,6 +1096,12 @@ class Translations$settingsTab$general$en {
 
   /// en: 'Animations'
   String get animations => 'Animations';
+
+  /// en: 'Material Design 3 Extended'
+  String get md3ExtendedTheme => 'Material Design 3 Extended';
+
+  /// en: 'Floating bottom bar (Liquid Glass)'
+  String get floatingBottomBar => 'Floating bottom bar (Liquid Glass)';
 }
 
 // Path: settingsTab.receive

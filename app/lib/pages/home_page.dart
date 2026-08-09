@@ -10,15 +10,16 @@ import 'package:localsend_app/pages/tabs/receive_tab.dart';
 import 'package:localsend_app/pages/tabs/send_tab.dart';
 import 'package:localsend_app/pages/tabs/settings_tab.dart';
 import 'package:localsend_app/provider/selection/selected_sending_files_provider.dart';
+import 'package:localsend_app/provider/settings_provider.dart';
 import 'package:localsend_app/util/native/cross_file_converters.dart';
+import 'package:localsend_app/widget/liquid_glass_navigation_bar.dart';
 import 'package:localsend_app/widget/responsive_builder.dart';
 import 'package:refena_flutter/refena_flutter.dart';
 
 enum HomeTab {
   receive(Icons.wifi),
   send(Icons.send),
-  settings(Icons.settings)
-  ;
+  settings(Icons.settings);
 
   const HomeTab(this.icon);
 
@@ -70,6 +71,7 @@ class _HomePageState extends State<HomePage> with Refena {
   Widget build(BuildContext context) {
     Translations.of(context); // rebuild on locale change
     final vm = context.watch(homePageControllerProvider);
+    final settings = context.watch(settingsProvider);
 
     return DropTarget(
       onDragEntered: (_) {
@@ -101,10 +103,16 @@ class _HomePageState extends State<HomePage> with Refena {
       },
       child: ResponsiveBuilder(
         builder: (sizingInformation) {
+          final isMobile = sizingInformation.isMobile;
+          // 悬浮底栏 + 液态玻璃：由 enableFloatingBottomBar 控制
+          final enableFloating = isMobile && settings.enableFloatingBottomBar;
+
           return Scaffold(
+            // 开启悬浮底栏时，body 需要延伸到底栏后方，以便被高斯模糊层叠加
+            extendBody: enableFloating,
             body: Row(
               children: [
-                if (!sizingInformation.isMobile)
+                if (!isMobile)
                   NavigationRail(
                     selectedIndex: vm.currentTab.index,
                     onDestinationSelected: (index) => vm.changeTab(HomeTab.values[index]),
@@ -132,7 +140,8 @@ class _HomePageState extends State<HomePage> with Refena {
                   ),
                 Expanded(
                   child: SafeArea(
-                    left: sizingInformation.isMobile,
+                    left: isMobile,
+                    bottom: !enableFloating, // 悬浮模式下让内容延伸到底栏后方
                     child: Stack(
                       children: [
                         PageView(
@@ -165,13 +174,14 @@ class _HomePageState extends State<HomePage> with Refena {
                 ),
               ],
             ),
-            bottomNavigationBar: sizingInformation.isMobile
-                ? NavigationBar(
+            bottomNavigationBar: isMobile
+                ? LiquidGlassNavigationBar(
                     selectedIndex: vm.currentTab.index,
                     onDestinationSelected: (index) => vm.changeTab(HomeTab.values[index]),
-                    destinations: HomeTab.values.map((tab) {
-                      return NavigationDestination(icon: Icon(tab.icon), label: tab.label);
-                    }).toList(),
+                    enableLiquidGlass: settings.enableFloatingBottomBar,
+                    destinations: buildLiquidGlassDestinations(
+                      HomeTab.values.map((tab) => (icon: tab.icon, label: tab.label)).toList(),
+                    ),
                   )
                 : null,
           );

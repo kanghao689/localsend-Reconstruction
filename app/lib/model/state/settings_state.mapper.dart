@@ -169,6 +169,18 @@ class SettingsStateMapper extends ClassMapperBase<SettingsState> {
     'advancedSettings',
     _$advancedSettings,
   );
+  static bool _$enableMd3ExtendedTheme(SettingsState v) =>
+      v.enableMd3ExtendedTheme;
+  static const Field<SettingsState, bool> _f$enableMd3ExtendedTheme = Field(
+    'enableMd3ExtendedTheme',
+    _$enableMd3ExtendedTheme,
+  );
+  static bool _$enableFloatingBottomBar(SettingsState v) =>
+      v.enableFloatingBottomBar;
+  static const Field<SettingsState, bool> _f$enableFloatingBottomBar = Field(
+    'enableFloatingBottomBar',
+    _$enableFloatingBottomBar,
+  );
 
   @override
   final MappableFields<SettingsState> fields = const {
@@ -202,6 +214,8 @@ class SettingsStateMapper extends ClassMapperBase<SettingsState> {
     #verifyChecksums: _f$verifyChecksums,
     #discoveryTimeout: _f$discoveryTimeout,
     #advancedSettings: _f$advancedSettings,
+    #enableMd3ExtendedTheme: _f$enableMd3ExtendedTheme,
+    #enableFloatingBottomBar: _f$enableFloatingBottomBar,
   };
 
   static SettingsState _instantiate(DecodingData data) {
@@ -236,6 +250,8 @@ class SettingsStateMapper extends ClassMapperBase<SettingsState> {
       verifyChecksums: data.dec(_f$verifyChecksums),
       discoveryTimeout: data.dec(_f$discoveryTimeout),
       advancedSettings: data.dec(_f$advancedSettings),
+      enableMd3ExtendedTheme: data.dec(_f$enableMd3ExtendedTheme, or: false),
+      enableFloatingBottomBar: data.dec(_f$enableFloatingBottomBar, or: false),
     );
   }
 
@@ -336,6 +352,8 @@ abstract class SettingsStateCopyWith<$R, $In extends SettingsState, $Out>
     bool? verifyChecksums,
     int? discoveryTimeout,
     bool? advancedSettings,
+    bool? enableMd3ExtendedTheme,
+    bool? enableFloatingBottomBar,
   });
   SettingsStateCopyWith<$R2, $In, $Out2> $chain<$R2, $Out2>(Then<$Out2, $R2> t);
 }
@@ -398,6 +416,8 @@ class _SettingsStateCopyWithImpl<$R, $Out>
     bool? verifyChecksums,
     int? discoveryTimeout,
     bool? advancedSettings,
+    bool? enableMd3ExtendedTheme,
+    bool? enableFloatingBottomBar,
   }) => $apply(
     FieldCopyWithData({
       if (showToken != null) #showToken: showToken,
@@ -434,6 +454,10 @@ class _SettingsStateCopyWithImpl<$R, $Out>
       if (verifyChecksums != null) #verifyChecksums: verifyChecksums,
       if (discoveryTimeout != null) #discoveryTimeout: discoveryTimeout,
       if (advancedSettings != null) #advancedSettings: advancedSettings,
+      if (enableMd3ExtendedTheme != null)
+        #enableMd3ExtendedTheme: enableMd3ExtendedTheme,
+      if (enableFloatingBottomBar != null)
+        #enableFloatingBottomBar: enableFloatingBottomBar,
     }),
   );
   @override
@@ -480,6 +504,14 @@ class _SettingsStateCopyWithImpl<$R, $Out>
     verifyChecksums: data.get(#verifyChecksums, or: $value.verifyChecksums),
     discoveryTimeout: data.get(#discoveryTimeout, or: $value.discoveryTimeout),
     advancedSettings: data.get(#advancedSettings, or: $value.advancedSettings),
+    enableMd3ExtendedTheme: data.get(
+      #enableMd3ExtendedTheme,
+      or: $value.enableMd3ExtendedTheme,
+    ),
+    enableFloatingBottomBar: data.get(
+      #enableFloatingBottomBar,
+      or: $value.enableFloatingBottomBar,
+    ),
   );
 
   @override
@@ -487,4 +519,3 @@ class _SettingsStateCopyWithImpl<$R, $Out>
     Then<$Out2, $R2> t,
   ) => _SettingsStateCopyWithImpl<$R2, $Out2>($value, $cast, t);
 }
-

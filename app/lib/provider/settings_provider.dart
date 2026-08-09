@@ -75,6 +75,8 @@ class SettingsService extends PureNotifier<SettingsState> {
     verifyChecksums: _persistence.getVerifyChecksums(),
     discoveryTimeout: _persistence.getDiscoveryTimeout(),
     advancedSettings: _persistence.getAdvancedSettingsEnabled(),
+    enableMd3ExtendedTheme: _persistence.getMd3ExtendedThemeEnabled(),
+    enableFloatingBottomBar: _persistence.getFloatingBottomBarEnabled(),
   );
 
   Future<void> setAlias(String alias) async {
@@ -295,6 +297,20 @@ class SettingsService extends PureNotifier<SettingsState> {
     await _persistence.setVerifyChecksums(verifyChecksums);
     state = state.copyWith(
       verifyChecksums: verifyChecksums,
+    );
+  }
+
+  Future<void> setMd3ExtendedThemeEnabled(bool enabled) async {
+    await _persistence.setMd3ExtendedThemeEnabled(enabled);
+    state = state.copyWith(
+      enableMd3ExtendedTheme: enabled,
+    );
+  }
+
+  Future<void> setFloatingBottomBarEnabled(bool enabled) async {
+    await _persistence.setFloatingBottomBarEnabled(enabled);
+    state = state.copyWith(
+      enableFloatingBottomBar: enabled,
     );
   }
 }

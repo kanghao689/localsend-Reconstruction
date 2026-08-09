@@ -145,6 +145,21 @@ class SettingsTab extends StatelessWidget {
                     await ref.notifier(settingsProvider).setEnableAnimations(b);
                   },
                 ),
+                _BooleanEntry(
+                  label: t.settingsTab.general.md3ExtendedTheme,
+                  value: vm.settings.enableMd3ExtendedTheme,
+                  onChanged: (b) async {
+                    await ref.notifier(settingsProvider).setMd3ExtendedThemeEnabled(b);
+                  },
+                ),
+                if (checkPlatform([TargetPlatform.android, TargetPlatform.iOS]))
+                  _BooleanEntry(
+                    label: t.settingsTab.general.floatingBottomBar,
+                    value: vm.settings.enableFloatingBottomBar,
+                    onChanged: (b) async {
+                      await ref.notifier(settingsProvider).setFloatingBottomBarEnabled(b);
+                    },
+                  ),
               ],
             ),
             _SettingsSection(

@@ -46,8 +46,9 @@ class LocalSendApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ref = context.ref;
-    final (themeMode, colorMode, customColor) = ref.watch(
-      settingsProvider.select((settings) => (settings.theme, settings.colorMode, settings.customColor)),
+    final (themeMode, colorMode, customColor, md3Extended) = ref.watch(
+      settingsProvider.select((settings) =>
+          (settings.theme, settings.colorMode, settings.customColor, settings.enableMd3ExtendedTheme)),
     );
     final dynamicColors = ref.watch(dynamicColorsProvider);
     return TrayWatcher(
@@ -74,8 +75,8 @@ class LocalSendApp extends StatelessWidget {
               supportedLocales: AppLocaleUtils.supportedLocales,
               localizationsDelegates: GlobalMaterialLocalizations.delegates,
               debugShowCheckedModeBanner: false,
-              theme: getTheme(colorMode, customColor, Brightness.light, dynamicColors),
-              darkTheme: getTheme(colorMode, customColor, Brightness.dark, dynamicColors),
+              theme: getTheme(colorMode, customColor, Brightness.light, dynamicColors, md3Extended),
+              darkTheme: getTheme(colorMode, customColor, Brightness.dark, dynamicColors, md3Extended),
               themeMode: colorMode == ColorMode.oled ? ThemeMode.dark : themeMode,
               navigatorKey: context.read(navigationProvider).key,
               home: RouterinoHome(
