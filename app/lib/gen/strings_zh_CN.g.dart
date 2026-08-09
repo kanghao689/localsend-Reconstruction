@@ -917,6 +917,12 @@ class Translations$settingsTab$general$zh_CN extends Translations$settingsTab$ge
   String get showInContextMenu => '在“发送到...”文件菜单中显示 LocalSend';
   @override
   String get animations => '动画效果';
+
+  @override
+  String get md3ExtendedTheme => 'Material Design 3 Extended 界面';
+
+  @override
+  String get floatingBottomBar => '悬浮底栏（液态玻璃）';
 }
 
 // Path: settingsTab.receive

@@ -95,6 +95,8 @@ const _createChecksums = 'ls_create_checksums';
 const _verifyChecksums = 'ls_verify_checksums';
 const _advancedSettingsKey = 'ls_advanced_settings';
 const _whatsNewKey = 'ls_whats_new';
+const _md3ExtendedThemeKey = 'ls_md3_extended_theme';
+const _floatingBottomBarKey = 'ls_floating_bottom_bar';
 
 final persistenceProvider = Provider<PersistenceService>((ref) {
   throw Exception('persistenceProvider not initialized');
@@ -587,6 +589,22 @@ class PersistenceService {
 
   Future<void> setWhatsNew(String version) async {
     await _prefs.setString(_whatsNewKey, version);
+  }
+
+  bool getMd3ExtendedThemeEnabled() {
+    return _prefs.getBool(_md3ExtendedThemeKey) ?? false;
+  }
+
+  Future<void> setMd3ExtendedThemeEnabled(bool enabled) async {
+    await _prefs.setBool(_md3ExtendedThemeKey, enabled);
+  }
+
+  bool getFloatingBottomBarEnabled() {
+    return _prefs.getBool(_floatingBottomBarKey) ?? false;
+  }
+
+  Future<void> setFloatingBottomBarEnabled(bool enabled) async {
+    await _prefs.setBool(_floatingBottomBarKey, enabled);
   }
 
   Future<void> clear() async {

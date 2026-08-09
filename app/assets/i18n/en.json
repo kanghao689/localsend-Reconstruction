@@ -110,7 +110,9 @@
       "launchAtStartup": "Autostart after login",
       "launchMinimized": "Autostart: Start hidden",
       "showInContextMenu": "Show LocalSend in context menu",
-      "animations": "Animations"
+      "animations": "Animations",
+      "md3ExtendedTheme": "Material Design 3 Extended",
+      "floatingBottomBar": "Floating bottom bar (Liquid Glass)"
     },
     "receive": {
       "title": "Receive",

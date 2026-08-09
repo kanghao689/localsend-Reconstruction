@@ -39,6 +39,8 @@ class SettingsState with SettingsStateMappable {
   final bool verifyChecksums; // verify checksums when receiving files
   final int discoveryTimeout;
   final bool advancedSettings;
+  final bool enableMd3ExtendedTheme; // Material Design 3 Extended 界面
+  final bool enableFloatingBottomBar; // 悬浮底栏（开启后使用液态玻璃效果）
 
   const SettingsState({
     required this.showToken,
@@ -71,5 +73,7 @@ class SettingsState with SettingsStateMappable {
     required this.verifyChecksums,
     required this.discoveryTimeout,
     required this.advancedSettings,
+    required this.enableMd3ExtendedTheme,
+    required this.enableFloatingBottomBar,
   });
 }
